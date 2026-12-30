@@ -1,0 +1,2 @@
+# Bebegim.
+seni seviyorum.
