@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bebeğim.</title>
+  <!-- Sevimli el yazısı fontu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/okul-acik.webp" as="image">
+  <style>
+    :root {
+      --bg: #fffdf9;
+      --ink: #1f1f1f;
+      --pink-light: #fce4ec;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      background-color: #f3efe8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      color: var(--ink);
+    }
+
+    /* Mobil ekran çerçevesi */
+    .phone-stage {
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      height: 100svh;
+      min-height: 320px;
+      max-height: 860px;
+      background-color: var(--bg);
+      /* Hafif defter / kağıt noktaları */
+      background-image: radial-gradient(#e5dfd3 1px, transparent 1px);
+      background-size: 22px 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
+      container-type: size;
+    }
+
+    body:has(#scene-ending.active) { background-color: #241c21; }
+
+    /* Stop-motion kağıt titreme efekti */
+    @keyframes stopMotionWobble {
+      0%, 100% { transform: rotate(-1.2deg) translateY(0px); }
+      33% { transform: rotate(1.1deg) translateY(-2px); }
+      66% { transform: rotate(-0.6deg) translateY(1px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      padding: 16px 24px 64px;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .scene.active {
+      display: flex;
+    }
+
+    #scene-intro {
+      padding: 16px 24px;
+    }
+
+    /* Konuşma Balonu */
+    .speech-bubble {
+      position: relative;
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      border-radius: 26px 28px 24px 27px;
+      padding: clamp(12px, 2.8cqh, 20px) clamp(14px, 4.5vw, 24px);
+      max-width: 344px;
+      font-size: clamp(1.15rem, 3.6cqh, 1.55rem);
+      line-height: 1.3;
+      margin-bottom: 24px;
+      box-shadow: 4px 4px 0px rgba(31, 31, 31, 0.12);
+    }
+
+    /* Balonun kuyruğu */
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 18px solid var(--ink);
+    }
+
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      bottom: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 11px solid transparent;
+      border-right: 11px solid transparent;
+      border-top: 15px solid #ffffff;
+      z-index: 1;
+    }
+
+    /* Giriş Butonu */
+    .btn-doodle {
+      background: var(--pink-light);
+      color: var(--ink);
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 1.5rem;
+      font-weight: bold;
+      padding: 8px 30px;
+      border: 3px solid var(--ink);
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      cursor: pointer;
+      box-shadow: 4px 4px 0px var(--ink);
+      transition: transform 0.1s, box-shadow 0.1s, background 0.2s;
+      user-select: none;
+    }
+
+    .btn-doodle:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--ink);
+      background: #f8bbd0;
+    }
+
+    .btn-doodle:focus-visible {
+      outline: 2px dashed var(--ink);
+      outline-offset: 8px;
+    }
+
+    #scene-intro .speech-bubble {
+      max-width: 300px;
+      animation: stopMotionWobble 2.2s steps(2, end) infinite;
+    }
+
+    .intro-illustration {
+      margin-top: clamp(12px, 4cqh, 28px);
+      max-width: 100%;
+    }
+
+    .intro-illustration figcaption {
+      margin-top: 4px;
+      font-size: 1.35rem;
+    }
+
+    .school-illustration {
+      position: relative;
+      width: min(100%, 360px, 72cqh);
+    }
+
+    .school-illustration img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .school-illustration .btn-doodle {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 0;
+      right: 0;
+      margin-inline: auto;
+      width: max-content;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .character-portrait {
+      display: block;
+      width: auto;
+      height: clamp(84px, 26cqh, 194px);
+      max-width: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      animation: stopMotionWobble 1.6s steps(3, end) infinite;
+    }
+
+    .intro-illustration .character-portrait {
+      height: clamp(96px, 28cqh, 194px);
+      margin-inline: auto;
+    }
+
+    .exam-illustration {
+      display: block;
+      width: min(100%, 382px);
+      height: auto;
+      max-height: 72cqh;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    #scene-esra-thought {
+      padding: 16px 24px;
+    }
+
+    .esra-closeup {
+      display: block;
+      width: auto;
+      height: clamp(94px, 34cqh, 236px);
+      max-width: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      animation: stopMotionWobble 1.6s steps(3, end) infinite;
+    }
+
+    .thought-bubble {
+      position: relative;
+      isolation: isolate;
+      width: min(100%, 284px);
+      padding: 32px 38px 30px;
+      margin-bottom: 26px;
+      font-size: clamp(1.2rem, 3.8cqh, 1.55rem);
+      line-height: 1.15;
+      animation: stopMotionWobble 2.2s steps(2, end) infinite;
+    }
+
+    .thought-bubble::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 22% 33% at 24% 54%, white 97%, transparent 100%),
+        radial-gradient(ellipse 22% 38% at 39% 39%, white 97%, transparent 100%),
+        radial-gradient(ellipse 24% 38% at 63% 40%, white 97%, transparent 100%),
+        radial-gradient(ellipse 19% 32% at 79% 58%, white 97%, transparent 100%),
+        radial-gradient(ellipse 28% 28% at 47% 70%, white 97%, transparent 100%),
+        radial-gradient(ellipse 22% 27% at 63% 70%, white 97%, transparent 100%);
+      filter:
+        drop-shadow(0 2px var(--ink))
+        drop-shadow(0 -2px var(--ink))
+        drop-shadow(2px 0 var(--ink))
+        drop-shadow(-2px 0 var(--ink))
+        drop-shadow(3px 4px rgba(31, 31, 31, 0.12));
+    }
+
+    .thought-trail,
+    .thought-trail::after {
+      position: absolute;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: white;
+    }
+
+    .thought-trail {
+      right: 36%;
+      bottom: -12px;
+      width: 15px;
+      height: 13px;
+      transform: rotate(-12deg);
+    }
+
+    .thought-trail::after {
+      content: '';
+      top: 15px;
+      left: -12px;
+      width: 5px;
+      height: 4px;
+    }
+
+    .weeks-later-title {
+      color: #594247;
+      font-size: clamp(1.8rem, 8vw, 2.65rem);
+      font-weight: 400;
+      padding: 4px 12px 10px;
+      border-bottom: 3px solid #df9eac;
+      border-radius: 3% 8% 12% 7%;
+      transform: rotate(-2deg);
+    }
+
+    .quote-scene {
+      padding-inline: 18px;
+    }
+
+    .esra-quote {
+      --tail-position: 30%;
+      font-size: clamp(1.05rem, 2.9cqh, 1.35rem);
+      line-height: 1.24;
+      padding: 11px clamp(12px, 4vw, 20px);
+      margin-bottom: 17px;
+      border-width: 2px;
+      border-color: #594247;
+      box-shadow: 4px 4px #efd5db;
+    }
+
+    .esra-quote::before,
+    .esra-quote::after {
+      left: var(--tail-position);
+    }
+
+    .esra-quote::after {
+      border-top-color: #594247;
+    }
+
+    .esra-quote[aria-hidden="true"] {
+      visibility: hidden;
+    }
+
+    .esra-quote:not([aria-hidden]) {
+      animation: fadeIn 0.4s ease both;
+    }
+
+    .esra-quote[hidden] {
+      display: none;
+    }
+
+    .quote-scene[data-shot="closeup"] .esra-quote {
+      --tail-position: 50%;
+    }
+
+    .corridor-illustration {
+      display: block;
+      width: min(100%, 378px, 45cqh);
+      height: auto;
+      mix-blend-mode: multiply;
+      transition: transform 0.45s ease;
+    }
+
+    .esra-quote[aria-hidden="true"] + .corridor-illustration {
+      transform: translateY(-25%);
+    }
+
+    .esra-finale-art {
+      position: relative;
+      width: min(100%, 264px, 38cqh);
+      mix-blend-mode: multiply;
+    }
+
+    .esra-finale-art img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    [data-shot="corridor"] .esra-finale-art,
+    [data-shot="closeup"] .corridor-illustration {
+      display: none;
+    }
+
+    .quote-scene[data-shot="closeup"] .esra-finale-art {
+      animation: fadeIn 0.45s ease both;
+    }
+
+    .esra-finale-art .esra-closed-eyes {
+      position: absolute;
+      top: calc(245 / 687 * 100%);
+      left: calc(196 / 618 * 100%);
+      width: calc(217 / 618 * 100%);
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+
+    [data-emotion="heart"] .esra-closed-eyes {
+      opacity: 1;
+    }
+
+    .portrait-tear {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .portrait-tear::before {
+      content: '';
+      position: absolute;
+      top: var(--tear-top, 44%);
+      left: var(--tear-left, 61%);
+      width: 3.8%;
+      aspect-ratio: 1;
+      border: 1px solid #56849b;
+      border-radius: 0 60% 62% 60%;
+      background: radial-gradient(circle at 32% 40%, #fff 10%, transparent 24%), #a9d5e6;
+      transform: rotate(45deg);
+    }
+
+    [data-emotion="tear"] .portrait-tear,
+    [data-emotion="heart"] .portrait-tear {
+      animation: tearFall 2.1s ease-in forwards;
+    }
+
+    @keyframes tearFall {
+      0% { opacity: 0; transform: translate(0, 0); }
+      20% { opacity: 1; transform: translate(0, 1%); }
+      73% { opacity: 1; transform: translate(3%, 15%); }
+      100% { opacity: 0; transform: translate(6%, 31%); }
+    }
+
+    .portrait-heart-light {
+      position: absolute;
+      top: var(--heart-top, 74%);
+      left: var(--heart-left, 59%);
+      width: 23%;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, #ff8b9d 0%, transparent 69%);
+      opacity: 0;
+      transform: translate(-50%, -50%);
+    }
+
+    .portrait-heart-light svg {
+      width: 53%;
+      overflow: visible;
+      filter: drop-shadow(0 0 4px #ed8390);
+    }
+
+    [data-emotion="heart"] .portrait-heart-light,
+    [data-emotion="reunion-heart"] .portrait-heart-light {
+      animation: heartGlow 2.15s ease-in-out infinite;
+    }
+
+    @keyframes heartGlow {
+      0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+      44% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+    }
+
+    .portrait-and-note {
+      flex-direction: row;
+      gap: clamp(10px, 4vw, 18px);
+      padding-inline: 16px;
+    }
+
+    .portrait-and-note .esra-finale-art,
+    .portrait-and-note .kaan-finale-art {
+      flex: none;
+      width: min(39%, 34cqh, 166px);
+    }
+
+    .story-note {
+      flex: 0 1 215px;
+      min-width: 0;
+      padding-inline-start: 10px;
+      border-inline-start: 2px solid #e9c8ce;
+      color: #60434b;
+      font: italic clamp(0.94rem, 2.6cqh, 1.23rem)/1.48 Georgia, serif;
+      text-align: left;
+    }
+
+    .story-note:not([hidden]) {
+      animation: fadeIn 0.35s ease both;
+    }
+
+    #esra-note {
+      min-block-size: 11em;
+      display: grid;
+      align-content: center;
+    }
+
+    #esra-note[hidden] {
+      display: none;
+    }
+
+    .reunion-hallway {
+      position: relative;
+      width: min(100%, 382px, 77cqh);
+      mix-blend-mode: multiply;
+    }
+
+    .reunion-hallway > img,
+    .walking-esra img,
+    .reunion-art,
+    .kaan-finale-art img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .walking-esra {
+      position: absolute;
+      inset: 0;
+      --walk-x: 17%;
+      --walk-y: 94%;
+      --walk-scale: 1;
+      transform: translate(var(--walk-x), var(--walk-y));
+      transition: transform 0.85s ease-out;
+    }
+
+    .walking-esra img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 25%;
+      transform: translate(-50%, -100%) scale(var(--walk-scale));
+      transform-origin: center bottom;
+      transition: transform 0.85s ease-out;
+    }
+
+    .walking-esra .esra-standing,
+    [data-walk="stop"] .esra-stepping,
+    [data-walk="speak"] .esra-stepping {
+      visibility: hidden;
+    }
+
+    [data-walk="stop"] .esra-standing,
+    [data-walk="speak"] .esra-standing {
+      visibility: visible;
+    }
+
+    [data-walk="enter"] .walking-esra {
+      animation: walkIntoHall 0.95s ease-out both;
+    }
+
+    [data-walk="continue"] .walking-esra {
+      --walk-x: 45%;
+      --walk-y: 91%;
+      --walk-scale: 0.84;
+    }
+
+    [data-walk="stop"] .walking-esra,
+    [data-walk="speak"] .walking-esra {
+      --walk-x: 62%;
+      --walk-y: 88%;
+      --walk-scale: 0.78;
+    }
+
+    [data-walk="enter"] .walking-esra img {
+      animation: walkingStep 0.32s ease-in-out 3;
+    }
+
+    [data-walk="continue"] .walking-esra img {
+      animation: walkingStep 0.28s ease-in-out 3;
+    }
+
+    @keyframes walkIntoHall {
+      from { transform: translate(3%, 99%); }
+      to { transform: translate(var(--walk-x), var(--walk-y)); }
+    }
+
+    @keyframes walkingStep {
+      50% { rotate: -2deg; translate: 0 -4%; }
+    }
+
+    .reunion-call {
+      position: absolute;
+      bottom: 69%;
+      left: 62%;
+      translate: -50% 0;
+      z-index: 1;
+      margin: 0;
+      font-size: clamp(1rem, 3.8cqh, 1.4rem);
+      padding: 5px 18px;
+      border-width: 2px;
+      animation: fadeIn 0.25s ease both;
+    }
+
+    .reunion-art {
+      width: min(100%, 382px, 76cqh);
+      mix-blend-mode: multiply;
+      animation: fadeIn 0.4s ease both;
+    }
+
+    .reunion-portraits {
+      position: relative;
+      width: min(100%, 382px, 76cqh);
+      mix-blend-mode: multiply;
+    }
+
+    .reunion-portraits img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .reunion-portraits .kiss-approach {
+      position: absolute;
+      inset: 0;
+      animation: approachKiss 0.5s ease-in forwards;
+    }
+
+    .kiss-approach img {
+      position: absolute;
+      inset: 0;
+    }
+
+    .kiss-approach .approaching-esra {
+      clip-path: inset(0 48% 0 0);
+      transform-origin: 28% 72%;
+      animation: leanTowardKaan 0.5s ease-in forwards;
+    }
+
+    .kiss-approach .waiting-kaan {
+      clip-path: inset(0 0 0 52%);
+    }
+
+    .reunion-portraits .kiss-pose {
+      animation: revealKiss 0.5s ease-in forwards;
+    }
+
+    .reunion-portraits .separated-esra {
+      clip-path: inset(0 48% 0 0);
+      transform-origin: 28% 72%;
+      animation: leanTowardKaan 0.38s ease-out reverse both;
+    }
+
+    .reunion-portraits .blushing-kaan {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 0 0 52%);
+    }
+
+    @keyframes leanTowardKaan {
+      to { transform: translateX(8%) rotate(6deg); }
+    }
+
+    @keyframes approachKiss {
+      0%, 65% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes revealKiss {
+      0%, 65% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    .kaan-finale-art {
+      --tear-top: 46%;
+      --tear-left: 58%;
+      --heart-top: 82%;
+      --heart-left: 59%;
+      position: relative;
+      width: min(100%, 236px, 44cqh);
+      mix-blend-mode: multiply;
+    }
+
+    .kaan-finale-art .kaan-closed-eyes {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+
+    .kaan-finale[data-emotion] .kaan-closed-eyes {
+      opacity: 1;
+    }
+
+    #scene-profiles, #scene-bench {
+      padding-inline: 12px;
+    }
+
+    .closing-art {
+      position: relative;
+      width: min(100%, 390px, 95cqh);
+    }
+
+    .closing-art > img {
+      display: block;
+      width: 100%;
+      height: auto;
+      mix-blend-mode: multiply;
+    }
+
+    .closing-bubble {
+      --speaker: 32%;
+      position: absolute;
+      bottom: 91%;
+      left: var(--speaker);
+      translate: -50% 0;
+      width: max-content;
+      max-width: 76%;
+      margin: 0;
+      padding: 5px clamp(10px, 3vw, 18px);
+      border-width: 2px;
+      font-size: clamp(1.05rem, 3.4cqh, 1.45rem);
+      box-shadow: 3px 3px #ead4d4;
+    }
+
+    .closing-bubble:not([hidden]) {
+      animation: fadeIn 0.3s ease both;
+    }
+
+    #profile-words {
+      --speaker: 69%;
+    }
+
+    #bench-words {
+      --speaker: 61%;
+    }
+
+    #bench-words[data-speaker="kaan"] {
+      --speaker: 34%;
+    }
+
+    .closing-bubble::before { bottom: -10px; border-width: 11px 8px 0; }
+    .closing-bubble::after { bottom: -13px; border-width: 13px 10px 0; }
+
+    .date-card {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: #241c21;
+      color: #ffede5;
+      pointer-events: none;
+    }
+
+    .date-card[hidden] { display: none; }
+
+    .date-card time {
+      font-size: clamp(2rem, 9vw, 3.05rem);
+      letter-spacing: 0.07em;
+      animation: dateAppears 0.8s ease 0.95s both;
+    }
+
+    .date-card:not([hidden]) { animation: darkenScene 1.65s ease-in-out both; }
+
+    @keyframes darkenScene { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes dateAppears { from { opacity: 0; translate: 0 5px; } to { opacity: 1; translate: 0; } }
+
+    .phone-stage:has(#scene-profiles.active[data-dated]) .advance-scene { color: #f0d9d9; }
+    .phone-stage:has(#scene-profiles.active[data-dated]) .advance-scene:focus-visible { outline-color: #f0d9d9; }
+
+    .city-scene.active {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) minmax(0, 1.65fr);
+      justify-items: center;
+      gap: 14px;
+      padding: 20px 18px clamp(54px, 10cqh, 90px);
+    }
+
+    .city-scene .closing-art {
+      grid-row: 2;
+      width: min(100%, 390px, 100cqh);
+    }
+
+    .city-scene:not([data-speaking]) .closing-art { grid-row: 1 / -1; }
+
+    .city-words {
+      width: min(100%, 344px);
+      padding: 0 8px;
+      text-align: left;
+      color: #56363e;
+    }
+
+    .city-speaker {
+      display: block;
+      width: fit-content;
+      margin-bottom: 5px;
+      border-bottom: 2px solid #dc97a3;
+      padding: 0 10px 1px 1px;
+      font-size: clamp(1.05rem, 3cqh, 1.35rem);
+    }
+
+    .city-ink {
+      min-height: 4.9em;
+      font-size: clamp(1.04rem, 3.05cqh, 1.45rem);
+      line-height: 1.23;
+    }
+
+    .bench-details {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .bench-details .half-heart {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: halfHeartGlow 2.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 5px #ed8390);
+    }
+
+    @keyframes halfHeartGlow {
+      0%, 100% { opacity: 0.35; scale: 0.91; }
+      50% { opacity: 1; scale: 1.08; }
+    }
+
+    .bench-heart {
+      transform: translate(var(--heart-position)) rotate(var(--heart-angle)) scale(.77);
+    }
+
+    [data-hearts="shivering"] .half-heart {
+      animation: heartShiver .32s ease-in-out infinite;
+    }
+
+    @keyframes heartShiver {
+      0%, 100% { transform: translate(-1px, 0) rotate(-5deg); }
+      33% { transform: translate(2px, -1px) rotate(5deg) scale(1.08); }
+      66% { transform: translate(-2px, 1px) rotate(-3deg); }
+    }
+
+    [data-hearts="joined"] .bench-heart {
+      transform: translate(192px, 202px) scale(1.2);
+      transition: transform 760ms cubic-bezier(.4, 0, .24, 1);
+    }
+
+    [data-hearts="joined"] .half-heart { animation: none; }
+
+    .bench-whole-heart { opacity: 0; }
+
+    [data-hearts="joined"] .bench-whole-heart { animation: darkenScene 120ms 740ms both; }
+    [data-hearts="joined"] .bench-halves { animation: hideHeartHalves 120ms 740ms both; }
+
+    @keyframes hideHeartHalves { to { opacity: 0; } }
+
+    [data-hearts="close"] .closing-art,
+    [data-hearts="close"] .bench-halves { opacity: 0; }
+
+    #scene-bench .closing-art { transition: opacity 600ms ease; }
+
+    .heart-letter {
+      position: absolute;
+      inset: 8px 4px 56px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .heart-letter-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      animation: heartArrives 740ms cubic-bezier(.22, .75, .25, 1) both;
+    }
+
+    @keyframes heartArrives {
+      from { transform: translateY(var(--heart-start-offset)) scale(var(--heart-start-x), var(--heart-start-y)); }
+      to { transform: scale(1); }
+    }
+
+    .heart-letter-ink {
+      position: absolute;
+      inset: 19% 10% 25%;
+      display: grid;
+      align-items: safe center;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #a84359 transparent;
+      overscroll-behavior: contain;
+      pointer-events: auto;
+      touch-action: pan-y;
+      color: #49202c;
+      cursor: pointer;
+    }
+
+    .heart-letter-ink[hidden] { display: none; }
+
+    .heart-letter-ink:focus-visible { outline: 2px dashed #a84359; }
+
+    #heart-poem {
+      padding: 4px 5px;
+      font-size: clamp(.9rem, 2.1cqh, 1.0625rem);
+      line-height: 1.18;
+      white-space: pre-line;
+    }
+
+    #heart-dedication {
+      font-size: clamp(1.8rem, 7vw, 2.6rem);
+      animation: dateAppears 400ms ease both;
+    }
+
+    #scene-ending {
+      padding: 24px;
+      background: #241c21;
+      color: #ffede5;
+      animation: darkenScene 950ms ease both;
+    }
+
+    #ending-words {
+      max-width: 290px;
+      font-size: clamp(1.6rem, 6vw, 2.2rem);
+      line-height: 1.25;
+      text-wrap: balance;
+      animation: dateAppears 700ms ease 550ms both;
+    }
+
+    .bench-blush, .kaan-shut-eyes, .bench-tear { opacity: 0; }
+    .bench-blush, .kaan-open-eyes, .kaan-shut-eyes { transition: opacity 0.35s ease; }
+
+    [data-blushing] .bench-blush,
+    [data-eyes-closed] .kaan-shut-eyes { opacity: 1; }
+    [data-eyes-closed] .kaan-open-eyes { opacity: 0; }
+
+    [data-crying] .bench-tear {
+      animation: benchTearFall 3s ease-in-out both;
+    }
+
+    @keyframes benchTearFall {
+      0% { opacity: 0; }
+      17% { opacity: 1; }
+      79% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--drift), 22px); }
+    }
+
+    .scene-action {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    @container (max-height: 480px) {
+      .quote-scene {
+        flex-direction: row;
+        gap: 16px;
+        padding: 12px 16px 48px;
+      }
+
+      .quote-scene .esra-quote {
+        flex: 1;
+        margin-bottom: 0;
+        font-size: 1.05rem;
+      }
+
+      .esra-quote::before,
+      .esra-quote::after {
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%) rotate(-90deg);
+      }
+
+      .esra-quote::before,
+      .esra-quote::after {
+        left: calc(100% - 7px);
+      }
+
+      .corridor-illustration { width: 40%; }
+      .esra-finale-art { width: 33%; }
+
+      .esra-quote[aria-hidden="true"] + .corridor-illustration {
+        transform: translateX(-75%);
+      }
+
+      .portrait-and-note {
+        gap: 12px;
+        padding-block: 12px 48px;
+      }
+
+      .city-scene .closing-art { width: min(100%, 68cqh); }
+      .city-scene.active { padding-block: 12px 46px; }
+    }
+
+    @container (max-height: 380px) and (max-width: 375px) {
+      #scene-kaan { padding-block: 10px 40px; }
+
+      #scene-kaan .speech-bubble {
+        font-size: 1.05rem;
+        margin-bottom: 17px;
+        padding: 7px 14px;
+      }
+
+      .quote-scene .esra-quote {
+        font-size: .98rem;
+        padding: 7px 9px;
+      }
+
+      .quote-scene .corridor-illustration,
+      .quote-scene .esra-finale-art { width: 27%; }
+
+      .quote-scene .esra-quote[aria-hidden="true"] { display: none; }
+
+      .esra-quote[aria-hidden="true"] + .corridor-illustration {
+        width: min(62%, 63cqh);
+        transform: none;
+      }
+
+      .city-scene.active[data-speaking] {
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 5px;
+      }
+
+      .city-scene[data-speaking] .closing-art { width: min(100%, 46cqh); }
+      .city-ink { min-height: 4.6em; font-size: 1rem; }
+    }
+
+    .advance-scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: #675d55;
+      font: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .advance-scene:focus-visible {
+      outline: 2px dashed var(--ink);
+      outline-offset: -8px;
+    }
+
+    .tap-hint {
+      position: absolute;
+      bottom: clamp(12px, 4cqh, 28px);
+      left: 12px;
+      right: 12px;
+      font-size: 1.15rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scene, .character-portrait, #scene-intro .speech-bubble, .school-illustration .btn-doodle,
+      .esra-closeup, .thought-bubble, .esra-quote:not([aria-hidden]),
+      .quote-scene[data-shot="closeup"] .esra-finale-art,
+      [data-emotion="tear"] .portrait-tear, [data-emotion="heart"] .portrait-tear,
+      [data-emotion="heart"] .portrait-heart-light, [data-emotion="reunion-heart"] .portrait-heart-light,
+      .story-note:not([hidden]), .reunion-art, .reunion-call,
+      [data-walk="enter"] .walking-esra, [data-walk="enter"] .walking-esra img,
+      [data-walk="continue"] .walking-esra img,
+      .reunion-portraits .kiss-pose, .reunion-portraits .separated-esra,
+      .closing-bubble:not([hidden]), .bench-details .half-heart, [data-crying] .bench-tear,
+      .date-card:not([hidden]), .date-card time,
+      [data-hearts] .half-heart, [data-hearts="joined"] .bench-whole-heart,
+      [data-hearts="joined"] .bench-halves, .heart-letter-art,
+      #heart-dedication, #scene-ending, #ending-words {
+        animation: none;
+      }
+
+      .corridor-illustration, .esra-finale-art .esra-closed-eyes, .kaan-finale-art .kaan-closed-eyes,
+      .walking-esra, .walking-esra img,
+      .bench-blush, .kaan-open-eyes, .kaan-shut-eyes,
+      [data-hearts="joined"] .bench-heart, #scene-bench .closing-art {
+        transition: none;
+      }
+
+      [data-hearts="joined"] .bench-whole-heart { opacity: 1; }
+      [data-hearts="joined"] .bench-halves { opacity: 0; }
+
+      .reunion-portraits .kiss-approach {
+        display: none;
+      }
+
+      [data-emotion="tear"] .portrait-tear,
+      [data-emotion="heart"] .portrait-heart-light,
+      [data-emotion="reunion-heart"] .portrait-heart-light,
+      [data-crying] .bench-tear {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <path id="heart-left" d="M24 12C18 1 3 3 2 15C0 26 13 38 24 44Z"/>
+      <path id="heart-right" d="M24 12C30 1 45 3 46 15C48 26 35 38 24 44Z"/>
+      <symbol id="round-heart" viewBox="0 0 48 48">
+        <path d="M24 12C18 1 3 3 2 15C0 26 13 38 24 44C35 38 48 26 46 15C45 3 30 1 24 12Z"
+              fill="#eb758e" stroke="#a84359" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M7 17q0-5 5-7" fill="none" stroke="#ffd2da" stroke-width="2.4" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="drawn-tear" viewBox="0 0 14 19">
+        <path d="M7 1.4C5 5.9 1.2 9.8 1.3 12.9a5.7 5.7 0 0 0 11.4 0C12.8 9.8 9 5.9 7 1.4Z"
+              fill="#c6e4ed" stroke="#668491" stroke-width="1.15" stroke-linejoin="round"/>
+        <path d="M4 11q-1 2 0 3.2" fill="none" stroke="#fffdf9" stroke-width="1.3" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="phone-stage" aria-label="Kaan ve Esra’nın hikâyesi">
+    <div aria-live="polite">
+      <section id="scene-intro" class="scene active" aria-label="Giriş">
+        <p class="speech-bubble">“Seni ilk güne götürmemi ister misin?”</p>
+        <button id="start-story" class="btn-doodle" type="button">Giriş</button>
+        <figure class="intro-illustration">
+          <img class="character-portrait" src="assets/kaan-esra-giris.webp" width="200" height="188"
+               alt="Kıvırcık saçlı Kaan ve başını onun omzuna yaslayan uzun saçlı Esra">
+          <figcaption>Kaan ve Esra</figcaption>
+        </figure>
+      </section>
+
+      <section id="scene-school" class="scene" aria-label="Okulun önü">
+        <div class="school-illustration">
+          <img id="school-art" src="assets/okul.webp" width="720" height="544"
+               alt="Pembe kapılı, saatli okul binasının dışarıdan görünüşü">
+          <button id="enter-school" class="btn-doodle" type="button" hidden>Okula gir.</button>
+        </div>
+      </section>
+
+      <section id="scene-kaan" class="scene" aria-label="Kaan">
+        <p class="speech-bubble">
+          Bugün sınavımız var, açıkcası keyifli olduğum söylenemez. Keşke sınavlar hiç olmasa! Sınavı icat edeni... Neyse.
+        </p>
+        <img class="character-portrait" src="assets/kaan.webp" width="310" height="344"
+             alt="Kıvırcık saçlı Kaan endişeli görünüyor">
+      </section>
+
+      <section class="scene exam-scene" aria-label="Sınıf"
+               data-advance-label="Devam etmek için dokun. Esra Kaan’ın sırasına gelsin.">
+        <img class="exam-illustration" src="assets/sinav-bekleyis.webp" width="768" height="768"
+             alt="Kaan kendi sırasında sınav kâğıdını beklerken Esra sınıfta sınav kâğıtlarını dağıtıyor.">
+      </section>
+
+      <section class="scene exam-scene" aria-label="Esra Kaan’ın sırasında"
+               data-advance-label="Devam etmek için dokun. Esra sınav kâğıdını uzatsın.">
+        <img class="exam-illustration" src="assets/sinav-yaklasma.webp" width="768" height="768"
+             alt="Esra elinde sınav kâğıtlarıyla Kaan’ın yanına geliyor.">
+      </section>
+
+      <section class="scene exam-scene" aria-label="Esra kâğıdı uzatıyor"
+               data-advance-label="Devam etmek için dokun. Kaan sınav kâğıdını alsın.">
+        <img class="exam-illustration" src="assets/sinav-uzatma.webp" width="768" height="768"
+             alt="Esra bir sınav kâğıdını sırasındaki Kaan’a uzatıyor.">
+      </section>
+
+      <section class="scene exam-scene" aria-label="Kaan gülümsüyor"
+               data-advance-label="Devam etmek için dokun. Esra’ya bak.">
+        <img class="exam-illustration" src="assets/sinav-gulumseme.webp" width="768" height="768"
+             alt="Kaan Esra’ya gülümsüyor ve sınav kâğıdını alıyor.">
+      </section>
+
+      <section id="scene-esra-thought" class="scene exam-scene" aria-label="Esra’nın içinden geçenler"
+               data-advance-label="Devam etmek için dokun. Birkaç hafta sonrasına geç.">
+        <p class="thought-bubble">Bana gülümsedi, çok tatlı...<span class="thought-trail" aria-hidden="true"></span></p>
+        <img class="esra-closeup" src="assets/esra-kizarir.webp" width="618" height="687"
+             alt="Esra’nın yanakları kızarıyor.">
+      </section>
+
+      <section id="scene-weeks-later" class="scene" aria-label="Birkaç hafta sonra"
+               data-advance-label="Devam etmek için dokun. Okul koridoruna geç.">
+        <h2 class="weeks-later-title">(birkaç hafta sonra..)</h2>
+      </section>
+
+      <section id="scene-esra-later" class="scene quote-scene" aria-label="Esra’nın sözleri" tabindex="-1"
+               data-shot="corridor" data-advance-label="Devam etmek için dokun. Esra’ya yakından bak.">
+        <p id="esra-quote" class="speech-bubble esra-quote" aria-hidden="true">
+          “Tesadüf seni önüme çıkarmasaydı, gene aynı şekilde, fakat her şeyden habersiz, yaşayıp gidecektim. Sen bana, dünyada başka türlü bir hayatın da mevcut olduğunu, benim bir de ruhum bulunduğunu öğrettin.”
+        </p>
+        <img class="corridor-illustration" src="assets/esra-koridor.webp" width="768" height="768"
+             alt="Esra, okul koridorunda iki arkadaşının yanında arkası dönük duran Kaan’a bakıyor.">
+        <div class="esra-finale-art">
+          <img src="assets/esra-kizarir.webp" width="618" height="687" alt="Esra’nın yakın plan çizimi.">
+          <img class="esra-closed-eyes" src="assets/esra-gozleri-kapali.webp" width="217" height="79" alt="">
+          <span class="portrait-tear" aria-hidden="true"></span>
+          <span class="portrait-heart-light" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#round-heart"/></svg></span>
+        </div>
+        <p id="esra-note" class="story-note" hidden>
+          <span id="esra-note-ink" aria-hidden="true"></span>
+          <span id="esra-note-text" class="scene-action"></span>
+        </p>
+      </section>
+
+      <section id="scene-reunion-hallway" class="scene" aria-label="Okul koridorunda karşılaşma" data-walk="enter">
+        <div class="reunion-hallway">
+          <img src="assets/kaan-koridorda.webp" width="768" height="768" alt="Kaan koridorda arkası dönük duruyor.">
+          <div class="walking-esra" aria-hidden="true">
+            <img class="esra-stepping" src="assets/esra-yuruyor.webp" width="380" height="930" alt="">
+            <img class="esra-standing" src="assets/esra-duruyor.webp" width="380" height="930" alt="">
+          </div>
+          <p id="reunion-call" class="speech-bubble reunion-call" hidden>Kaan.</p>
+        </div>
+      </section>
+
+      <section id="scene-kaan-turn" class="scene" aria-label="Kaan arkasını dönüyor">
+        <img class="reunion-art" src="assets/kaan-donuyor.webp" width="768" height="768"
+             alt="Kaan, Esra’nın sesini duyunca şaşkınlıkla arkasını dönüyor.">
+      </section>
+
+      <section id="scene-kiss" class="scene" aria-label="Esra Kaan’ı öpüyor">
+        <div class="reunion-portraits">
+          <img class="kiss-pose" src="assets/esra-kaan-opucuk.webp" width="768" height="768"
+               alt="Esra, Kaan’a yaklaşıp onu yanağından öpüyor.">
+          <div class="kiss-approach" aria-hidden="true">
+            <img class="approaching-esra" src="assets/kaan-kizarir.webp" width="768" height="768" alt="">
+            <img class="waiting-kaan" src="assets/kaan-kizarir.webp" width="768" height="768" alt="">
+          </div>
+        </div>
+      </section>
+
+      <section id="scene-kaan-blush" class="scene" aria-label="Kaan’ın yanakları kızarıyor">
+        <div class="reunion-portraits">
+          <img class="separated-esra" src="assets/kaan-kizarir.webp" width="768" height="768"
+               alt="Esra geri çekilmiş, Kaan’ın yanakları kızarmış.">
+          <img class="blushing-kaan" src="assets/kaan-kizarir.webp" width="768" height="768" alt="">
+        </div>
+      </section>
+
+      <section id="scene-kaan-finale" class="scene kaan-finale" aria-label="Kaan’ın yakın planı" tabindex="-1">
+        <div class="kaan-finale-art">
+          <img src="assets/kaan-kavusma-yakin.webp" width="456" height="600" alt="Kaan’ın yanakları kızarmış yakın plan çizimi.">
+          <img class="kaan-closed-eyes" src="assets/kaan-gozleri-kapali.webp" width="456" height="600" alt="">
+          <span class="portrait-tear" aria-hidden="true"></span>
+          <span class="portrait-heart-light" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#round-heart"/></svg></span>
+        </div>
+        <p id="kaan-poem" class="story-note" hidden>Bir deniz kesilen gözlerimin kıyısında, bir aşk ovasını görmüştün hani safran dallarıyla, ağustos gülleriyle sarmaş dolaş bunu unutma, hatırla ama.</p>
+      </section>
+
+      <section id="scene-profiles" class="scene" aria-label="Esra ve Kaan yan yana">
+        <div class="closing-art">
+          <img src="assets/esra-kaan-profiller.webp" width="768" height="600"
+               alt="Esra ve Kaan yan profilden birbirlerine bakıyorlar.">
+          <p id="profile-words" class="speech-bubble closing-bubble" hidden>seni seviyorum</p>
+        </div>
+        <div id="date-card" class="date-card" hidden>
+          <time datetime="2026-06-06">(06.06.2026)</time>
+        </div>
+      </section>
+
+      <section id="scene-city" class="scene city-scene" aria-label="Şehre bakan Esra ve Kaan">
+        <div id="city-words" class="city-words" hidden>
+          <span class="city-speaker">Esra</span>
+          <p id="city-ink" class="city-ink" aria-hidden="true"></p>
+          <span id="city-text" class="scene-action"></span>
+        </div>
+        <div class="closing-art">
+          <img src="assets/esra-kaan-sehir.webp" width="768" height="600"
+               alt="Esra ve Kaan bir bankta arkaları dönük şehri izliyor. Esra başını Kaan’ın omzuna yaslamış.">
+        </div>
+      </section>
+
+      <section id="scene-bench" class="scene" aria-label="Esra ve Kaan bankta">
+        <div class="closing-art">
+          <img src="assets/esra-kaan-bank.webp" width="768" height="600"
+               alt="Esra gözleri kapalı, başı Kaan’ın omzuna yaslı. Kaan Esra’ya dönük. Birbirini tamamlayan iki yarım kalpleri var.">
+          <svg class="bench-details" viewBox="0 0 384 300" aria-hidden="true">
+            <defs>
+              <radialGradient id="bench-cheek">
+                <stop stop-color="#efa29f" stop-opacity=".86"/>
+                <stop offset=".58" stop-color="#efa29f" stop-opacity=".66"/>
+                <stop offset="1" stop-color="#efa29f" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <g class="bench-blush" fill="url(#bench-cheek)">
+              <ellipse cx="113" cy="125" rx="12" ry="8" transform="rotate(-12 113 125)"/>
+              <ellipse cx="162" cy="133" rx="13" ry="8" transform="rotate(11 162 133)"/>
+            </g>
+            <g class="kaan-open-eyes" fill="none" stroke="#242120" stroke-width="4" stroke-linecap="round">
+              <path d="M126 104.5l-.8 8.3m34.2-3.8-1.3 8.1"/>
+            </g>
+            <g class="kaan-shut-eyes" fill="none" stroke="#242120" stroke-width="2.8" stroke-linecap="round">
+              <path d="M119 107q5.6 7 11.6 1.2m22.4 3.6q5.3 7.1 11.9 1.4"/>
+            </g>
+            <g class="bench-halves" fill="#eb758e" stroke="#a84359" stroke-width="1.6" stroke-linejoin="round">
+              <g class="bench-heart" style="--heart-position: 133.5px, 188.5px; --heart-angle: -8deg">
+                <g transform="translate(-24 -24)"><use class="half-heart" href="#heart-left"/></g>
+              </g>
+              <g class="bench-heart" style="--heart-position: 240.5px, 216.5px; --heart-angle: 8deg">
+                <g transform="translate(-24 -24)"><use class="half-heart" href="#heart-right"/></g>
+              </g>
+            </g>
+            <use class="bench-whole-heart" href="#round-heart" x="163.2" y="173.2" width="57.6" height="57.6"/>
+            <use class="bench-tear" href="#drawn-tear" x="155" y="115" width="7" height="9.5" style="--drift: 1px"/>
+            <use class="bench-tear" href="#drawn-tear" x="189" y="169" width="7" height="9.5" style="--drift: 3px"/>
+          </svg>
+          <p id="bench-words" class="speech-bubble closing-bubble" hidden></p>
+        </div>
+        <div id="heart-letter" class="heart-letter" hidden>
+          <svg class="heart-letter-art" viewBox="0 0 400 600" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="heart-paper" x2="0" y2="100%">
+                <stop stop-color="#ed90a5"/>
+                <stop offset=".45" stop-color="#f8bfc9"/>
+                <stop offset="1" stop-color="#e8879d"/>
+              </linearGradient>
+            </defs>
+            <path d="M200 93C153 14 44 1 15 83C-16 170 11 320 47 417C80 504 163 553 200 594C237 553 320 504 353 417C389 320 416 170 385 83C356 1 247 14 200 93Z"
+                  fill="url(#heart-paper)" stroke="#a84359" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+            <path d="M31 100Q43 57 78 48" fill="none" stroke="#ffdde3" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <div id="heart-letter-ink" class="heart-letter-ink" hidden>
+            <p id="heart-poem" aria-hidden="true"></p>
+            <p id="heart-dedication" hidden>Bebeğim'e...</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="scene-ending" class="scene" aria-labelledby="ending-words" tabindex="-1">
+        <p id="ending-words">Oyunumuzun sonu, ama bizim sonumuz da birlikte...</p>
+      </section>
+    </div>
+
+    <p id="story-action" class="scene-action" role="status"></p>
+    <button id="advance-scene" class="advance-scene" type="button" hidden
+            aria-label="Devam etmek için dokun. Kaan’ın konuşmasına geç.">
+      <span class="tap-hint">Devam etmek için dokun</span>
+    </button>
+  </main>
+
+  <audio id="soundtrack" src="assets/lee-hi-savior.mp3" preload="none" loop hidden></audio>
+
+  <script>
+    const intro = document.querySelector('#scene-intro');
+    const startStory = document.querySelector('#start-story');
+    const soundtrack = document.querySelector('#soundtrack');
+    const school = document.querySelector('#scene-school');
+    const kaan = document.querySelector('#scene-kaan');
+    const advance = document.querySelector('#advance-scene');
+    const enterSchool = document.querySelector('#enter-school');
+    const schoolArt = document.querySelector('#school-art');
+    const esraLater = document.querySelector('#scene-esra-later');
+    const esraQuote = document.querySelector('#esra-quote');
+    const esraNote = document.querySelector('#esra-note');
+    const esraNoteInk = document.querySelector('#esra-note-ink');
+    const esraNoteText = document.querySelector('#esra-note-text');
+    const reunionHallway = document.querySelector('#scene-reunion-hallway');
+    const reunionCall = document.querySelector('#reunion-call');
+    const kaanTurn = document.querySelector('#scene-kaan-turn');
+    const kiss = document.querySelector('#scene-kiss');
+    const kaanBlush = document.querySelector('#scene-kaan-blush');
+    const kaanFinale = document.querySelector('#scene-kaan-finale');
+    const kaanPoem = document.querySelector('#kaan-poem');
+    const profiles = document.querySelector('#scene-profiles');
+    const profileWords = document.querySelector('#profile-words');
+    const dateCard = document.querySelector('#date-card');
+    const city = document.querySelector('#scene-city');
+    const cityWords = document.querySelector('#city-words');
+    const cityInk = document.querySelector('#city-ink');
+    const cityText = document.querySelector('#city-text');
+    const bench = document.querySelector('#scene-bench');
+    const benchArt = bench.querySelector('.closing-art');
+    const benchWords = document.querySelector('#bench-words');
+    const heartLetter = document.querySelector('#heart-letter');
+    const heartLetterInk = document.querySelector('#heart-letter-ink');
+    const heartPoemInk = document.querySelector('#heart-poem');
+    const heartDedication = document.querySelector('#heart-dedication');
+    const ending = document.querySelector('#scene-ending');
+    const storyAction = document.querySelector('#story-action');
+    const storyScenes = document.querySelectorAll('.exam-scene, #scene-weeks-later, #scene-esra-later');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const heartPoem = `Bir an kayboldun gibi! Yaşadım kıyâmeti
+Yoruldun ama buldun ey kalbim emâneti.
+Yeniden su yürüdü dalıma yaprağıma
+Bir bakışın can verdi kurumuş toprağıma.
+Çiçeğe durdu kalbim, içtim parmaklarından
+Göz çeşmem suya erdi sevda kaynaklarından.
+Bir aydınlık denizin sonsuz derinliğinde,
+Yüzüyorum gözünün yeşil serinliğinde.
+Bir ışık bir kelebek biraz çiçek biraz kuş
+Yeni bir ülke yüzün ellerimde kaybolmuş.
+Soluğum bir kuş gibi uçuyor ellerine
+Kapılıp gidiyorum saçının sellerine.
+Gözlerinden göğüme sayısız yıldız akar
+Bir gülüşün içimde binlerce lamba yakar.
+Bir kurtuluştur o an çağrılsa senin adın,
+Sesin ne kadar sıcak sesin ne kadar yakın.`;
+    let activeScene = intro;
+    let storyStep = -1;
+    let quoteTimer;
+    let noteTimer;
+    let reunionStep = 0;
+
+    function showScene(scene) {
+      activeScene.classList.remove('active');
+      scene.classList.add('active');
+      activeScene = scene;
+    }
+
+    function showNextStoryScene() {
+      storyStep += 1;
+      const scene = storyScenes[storyStep];
+      showScene(scene);
+      advance.setAttribute('aria-label', scene.dataset.advanceLabel);
+      advance.hidden = false;
+      advance.focus();
+
+      if (scene === esraLater) {
+        quoteTimer = window.setTimeout(() => esraQuote.removeAttribute('aria-hidden'), 2400);
+      }
+    }
+
+    function advanceEsraScene() {
+      if (esraLater.dataset.shot === 'corridor') {
+        window.clearTimeout(quoteTimer);
+        esraQuote.removeAttribute('aria-hidden');
+        esraLater.dataset.shot = 'closeup';
+        advance.setAttribute('aria-label', 'Devam etmek için dokun. Esra’nın gözyaşını gör.');
+      } else if (!esraLater.dataset.emotion) {
+        esraLater.dataset.emotion = 'tear';
+        storyAction.textContent = 'Esra’nın gözünden bir damla yaş düşüyor.';
+        advance.setAttribute('aria-label', 'Devam etmek için dokun. Esra gözlerini kapatsın.');
+      } else {
+        esraLater.dataset.emotion = 'heart';
+        storyAction.textContent = 'Esra gözlerini kapatıyor ve kalbinin üzerinde kırmızı bir ışık yanıp sönüyor.';
+        advance.setAttribute('aria-label', 'Devam etmek için dokun. Esra’nın konuşma balonu kapansın.');
+      }
+    }
+
+    function typeStoryText(ink, text, interval = 28) {
+      window.clearInterval(noteTimer);
+      ink.textContent = '';
+
+      if (reduceMotion.matches) {
+        ink.textContent = text;
+        return;
+      }
+
+      let length = 0;
+      noteTimer = window.setInterval(() => {
+        length += 1;
+        ink.textContent = text.slice(0, length);
+        if (length === text.length) window.clearInterval(noteTimer);
+      }, interval);
+    }
+
+    function writeEsraNote(text) {
+      esraNoteText.textContent = text;
+      storyAction.textContent = text;
+      esraLater.classList.add('portrait-and-note');
+      esraNote.hidden = false;
+      typeStoryText(esraNoteInk, text);
+    }
+
+    function writeCityWords(text) {
+      city.dataset.speaking = '';
+      cityText.textContent = text;
+      cityWords.hidden = false;
+      storyAction.textContent = `Esra. ${text}`;
+      typeStoryText(cityInk, text);
+    }
+
+    function speakOnBench(speaker, text) {
+      benchWords.dataset.speaker = speaker.toLocaleLowerCase('tr');
+      benchWords.textContent = text;
+      benchWords.hidden = false;
+      storyAction.textContent = `${speaker}. ${text}`;
+    }
+
+    const reunionSteps = [
+      ['Esra’nın içinden geçenleri oku.', () => {
+        esraQuote.hidden = true;
+      }],
+      ['Esra’nın bir sonraki düşüncesini oku.', () => {
+        writeEsraNote('Ben o zaman, seni sevdiğimi söyleyemedim. İnanır mısın, senden ayrı kaldığım o iki yıl için kendimi asla affetmeyeceğim.');
+      }],
+      ['Esra Kaan’a doğru yürüsün.', () => {
+        writeEsraNote('O zaman yapamadım, ama şimdi yapacağım.');
+      }],
+      ['Esra yürümeye devam etsin.', () => {
+        window.clearInterval(noteTimer);
+        esraNote.hidden = true;
+        esraLater.classList.remove('portrait-and-note');
+        showScene(reunionHallway);
+        storyAction.textContent = 'Arkası dönük Esra, koridorda arkası dönük Kaan’a doğru yürüyor.';
+      }],
+      ['Esra Kaan’ın arkasında dursun.', () => {
+        reunionHallway.dataset.walk = 'continue';
+        storyAction.textContent = 'Esra Kaan’a doğru yürümeye devam ediyor.';
+      }],
+      ['Esra Kaan’a seslensin.', () => {
+        reunionHallway.dataset.walk = 'stop';
+        storyAction.textContent = 'Esra Kaan’ın arkasında duruyor.';
+      }],
+      ['Kaan arkasını dönsün.', () => {
+        reunionHallway.dataset.walk = 'speak';
+        reunionCall.hidden = false;
+        storyAction.textContent = 'Esra sesleniyor. Kaan.';
+      }],
+      ['Esra’ya yakından bak.', () => showScene(kaanTurn)],
+      ['Esra Kaan’a yaklaşıp onu öpsün.', () => {
+        esraLater.dataset.emotion = 'reunion-heart';
+        showScene(esraLater);
+        storyAction.textContent = 'Esra’nın yanakları kızarmış ve kalbinin üzerindeki ışık yanıp sönüyor.';
+      }],
+      ['Esra geri çekilsin.', () => showScene(kiss)],
+      ['Kaan’a yakından bak.', () => showScene(kaanBlush)],
+      ['Kaan’ın yanındaki yazıyı oku.', () => showScene(kaanFinale)],
+      ['Kaan gözlerini kapatsın.', () => {
+        kaanPoem.hidden = false;
+        kaanFinale.classList.add('portrait-and-note');
+        storyAction.textContent = kaanPoem.textContent;
+      }],
+      ['Kaan’ın kalbi yanıp sönsün.', () => {
+        kaanFinale.dataset.emotion = 'tear';
+        storyAction.textContent = 'Kaan gözlerini kapatıyor ve gözünden bir damla yaş süzülüyor.';
+      }],
+      ['Esra ve Kaan’ı yan profilden gör.', () => {
+        kaanFinale.dataset.emotion = 'heart';
+        storyAction.textContent = 'Kaan’ın kalbinin üzerinde kırmızı bir ışık yanıp sönüyor.';
+      }],
+      ['Esra konuşsun.', () => {
+        showScene(profiles);
+        storyAction.textContent = 'Esra ve Kaan birbirlerine bakıyor.';
+      }],
+      ['Tarihe geç.', () => {
+        profileWords.hidden = false;
+        storyAction.textContent = `Esra. ${profileWords.textContent}`;
+      }],
+      ['Şehre bakan Esra ve Kaan’ı gör.', () => {
+        profileWords.hidden = true;
+        profiles.dataset.dated = '';
+        dateCard.hidden = false;
+        storyAction.textContent = '6 Haziran 2026.';
+      }],
+      ['Esra’nın sözlerini oku.', () => {
+        showScene(city);
+        storyAction.textContent = 'Esra, Kaan’ın omzuna yaslanmış. Bankta şehri izliyorlar.';
+      }],
+      ['Esra’nın sonraki sözlerini oku.', () => {
+        writeCityWords('Geçirdiğimiz üç yıl kolay değildi. Biz seninle çok büyük zorluklar da atlattık, en sevdiğimiz anılarımızı da ellerimizle yazdık.');
+      }],
+      ['Esra’nın sonraki sözlerini oku.', () => {
+        writeCityWords('Biliyorum, bazen sınırı aştık. Birbirimizi kırdık. Beraber ağladığımız da oldu. Yalnız kaldığımızda.');
+      }],
+      ['Banktaki Esra ve Kaan’a yakından bak.', () => {
+        writeCityWords('Ama biliyorum ki sevgilim. Biz beraber olduğumuz sürece, yalnızca güzel anılarımız var, yalnızca birbirimize olan....');
+      }],
+      ['Esra konuşsun.', () => {
+        window.clearInterval(noteTimer);
+        showScene(bench);
+        storyAction.textContent = 'Esra’nın gözleri kapalı, Kaan ona bakıyor. Birbirini tamamlayan yarım kalpleri yanıp sönüyor.';
+      }],
+      ['Kaan’ın yanakları kızarsın.', () => speakOnBench('Esra', 'Seni seviyorum bebeğim.')],
+      ['Kaan konuşsun.', () => {
+        benchWords.hidden = true;
+        bench.dataset.blushing = '';
+        storyAction.textContent = 'Kaan’ın yanakları kızarıyor.';
+      }],
+      ['Kaan gözlerini kapatsın.', () => speakOnBench('Kaan', 'Seni çok seviyorum yavrum.')],
+      ['Esra ve Kaan’ın gözyaşlarını gör.', () => {
+        benchWords.hidden = true;
+        bench.dataset.eyesClosed = '';
+        storyAction.textContent = 'Kaan da gözlerini kapatıyor.';
+      }],
+      ['Kalpleri titresin.', () => {
+        bench.dataset.crying = '';
+        storyAction.textContent = 'Esra ve Kaan’ın gözlerinden aynı anda birer damla yaş süzülüyor.';
+      }],
+      ['Yarım kalpler birleşsin.', () => {
+        bench.dataset.hearts = 'shivering';
+        storyAction.textContent = 'Esra ve Kaan’ın kalpleri titriyor.';
+      }],
+      ['Birleşen kalbe yakından bak.', () => {
+        bench.dataset.hearts = 'joined';
+        storyAction.textContent = 'Yarım kalpler ortada birleşiyor.';
+      }],
+      ['Kalbin içindeki şiiri oku.', () => {
+        const benchScale = benchArt.clientWidth / 384;
+        const joinedHeartSize = 57.6 * benchScale;
+        bench.dataset.hearts = 'close';
+        heartLetter.hidden = false;
+        heartLetter.style.setProperty('--heart-start-offset', `${52 * benchScale}px`);
+        heartLetter.style.setProperty('--heart-start-x', joinedHeartSize / heartLetter.clientWidth);
+        heartLetter.style.setProperty('--heart-start-y', joinedHeartSize / heartLetter.clientHeight);
+        storyAction.textContent = 'Birleşen kalp büyüyerek ekrana geliyor.';
+      }],
+      ['İthafı oku.', () => {
+        heartLetterInk.hidden = false;
+        heartLetterInk.tabIndex = 0;
+        heartLetterInk.setAttribute('role', 'region');
+        heartLetterInk.setAttribute('aria-label', 'Kalbin içindeki şiir');
+        storyAction.textContent = heartPoem;
+        typeStoryText(heartPoemInk, heartPoem, 16);
+      }],
+      ['Kapanış yazısını oku.', () => {
+        window.clearInterval(noteTimer);
+        heartPoemInk.hidden = true;
+        heartDedication.hidden = false;
+        heartLetterInk.scrollTop = 0;
+        heartLetterInk.removeAttribute('tabindex');
+        heartLetterInk.removeAttribute('role');
+        heartLetterInk.removeAttribute('aria-label');
+        storyAction.textContent = heartDedication.textContent;
+      }],
+      [null, () => {
+        showScene(ending);
+        advance.hidden = true;
+        ending.focus();
+      }]
+    ];
+
+    heartLetterInk.addEventListener('click', () => {
+      advance.focus();
+      advance.click();
+    });
+
+    startStory.addEventListener('click', () => {
+      soundtrack.play().catch((error) => {
+        console.warn('Arka plan müziği oynatılamadı.', error);
+      });
+      showScene(school);
+      advance.hidden = false;
+      advance.focus();
+    });
+
+    advance.addEventListener('click', (event) => {
+      if (storyStep === storyScenes.length - 1) {
+        if (reunionStep === 0 && esraLater.dataset.emotion !== 'heart') {
+          advanceEsraScene();
+          return;
+        }
+
+        const nextStep = reunionSteps[reunionStep];
+        if (!nextStep) return;
+
+        const [nextLabel, playStep] = nextStep;
+        reunionStep += 1;
+        playStep();
+        if (nextLabel) advance.setAttribute('aria-label', `Devam etmek için dokun. ${nextLabel}`);
+        return;
+      }
+
+      if (storyStep >= 0) {
+        showNextStoryScene();
+        return;
+      }
+
+      if (activeScene === school) {
+        showScene(kaan);
+        advance.setAttribute('aria-label', 'Devam etmek için dokun. Okulun önüne dön.');
+        return;
+      }
+
+      showScene(school);
+      advance.hidden = true;
+      const usedKeyboard = event.detail === 0;
+
+      window.setTimeout(() => {
+        enterSchool.hidden = false;
+        if (usedKeyboard && document.activeElement === document.body) {
+          enterSchool.focus();
+        }
+      }, 1000);
+    });
+
+    enterSchool.addEventListener('click', () => {
+      schoolArt.src = 'assets/okul-acik.webp';
+      schoolArt.alt = 'Okulun kapısı açık';
+      enterSchool.hidden = true;
+      schoolArt.decode().catch(() => {}).then(() => {
+        window.setTimeout(showNextStoryScene, 850);
+      });
+    });
+  </script>
+</body>
+</html>
